@@ -1,0 +1,77 @@
+<svg viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrowS" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="900" height="520" fill="#ffffff"/>
+  <text x="450" y="35" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Stripe Payment Flow</text>
+
+  <!-- Lane labels -->
+  <text x="90"  y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b">User</text>
+  <text x="300" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b">Your API</text>
+  <text x="580" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b">Stripe</text>
+  <text x="800" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b">Database</text>
+
+  <line x1="90" y1="80" x2="90" y2="480" stroke="#e2e8f0" stroke-width="2"/>
+  <line x1="300" y1="80" x2="300" y2="480" stroke="#e2e8f0" stroke-width="2"/>
+  <line x1="580" y1="80" x2="580" y2="480" stroke="#e2e8f0" stroke-width="2"/>
+  <line x1="800" y1="80" x2="800" y2="480" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Step 1 -->
+  <rect x="30" y="100" width="120" height="40" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="90" y="124" text-anchor="middle" font-size="12" fill="#1e3a8a">POST /orders</text>
+  <line x1="150" y1="120" x2="290" y2="120" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowS)"/>
+
+  <rect x="230" y="100" width="140" height="40" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text x="300" y="118" text-anchor="middle" font-size="11" fill="#9d174d">Order.getTotal()</text>
+  <text x="300" y="132" text-anchor="middle" font-size="10" fill="#9d174d">status = PENDING</text>
+  <line x1="300" y1="140" x2="800" y2="160" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowS)"/>
+  <text x="700" y="150" font-size="10" fill="#64748b">save order + items</text>
+
+  <!-- Step 2 -->
+  <rect x="30" y="180" width="120" height="40" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="90" y="198" text-anchor="middle" font-size="11" fill="#1e3a8a">POST /payments/</text>
+  <text x="90" y="212" text-anchor="middle" font-size="11" fill="#1e3a8a">initiate</text>
+  <line x1="150" y1="200" x2="290" y2="200" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowS)"/>
+
+  <rect x="230" y="180" width="140" height="40" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="300" y="204" text-anchor="middle" font-size="11" fill="#5b21b6">StripeStrategy</text>
+  <line x1="370" y1="200" x2="570" y2="200" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowS)"/>
+  <text x="470" y="192" text-anchor="middle" font-size="10" fill="#64748b">create PaymentIntent</text>
+
+  <rect x="510" y="180" width="140" height="40" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="580" y="204" text-anchor="middle" font-size="11" fill="#1e293b">Stripe API</text>
+  <line x1="580" y1="220" x2="300" y2="240" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowS)"/>
+  <text x="460" y="235" font-size="10" fill="#64748b">clientSecret + pi_id</text>
+
+  <rect x="230" y="245" width="140" height="35" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="300" y="266" text-anchor="middle" font-size="10" fill="#92400e">save Payment (PENDING)</text>
+  <line x1="300" y1="280" x2="90" y2="300" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowS)"/>
+  <text x="180" y="295" font-size="10" fill="#64748b">clientSecret returned</text>
+
+  <!-- Step 3 -->
+  <rect x="30" y="305" width="120" height="45" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="90" y="325" text-anchor="middle" font-size="11" fill="#1e3a8a">Confirms card</text>
+  <text x="90" y="340" text-anchor="middle" font-size="10" fill="#1e3a8a">(pm_card_visa)</text>
+  <line x1="150" y1="325" x2="570" y2="325" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowS)"/>
+
+  <!-- Step 4 - webhook -->
+  <rect x="510" y="355" width="140" height="45" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="580" y="375" text-anchor="middle" font-size="11" fill="#1e293b">Fires webhook</text>
+  <text x="580" y="390" text-anchor="middle" font-size="10" fill="#1e293b">payment_intent.succeeded</text>
+  <line x1="510" y1="375" x2="370" y2="375" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowS)"/>
+  <text x="440" y="368" font-size="10" fill="#64748b">via ngrok</text>
+
+  <rect x="230" y="355" width="140" height="45" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text x="300" y="373" text-anchor="middle" font-size="10" fill="#9d174d">verify signature</text>
+  <text x="300" y="388" text-anchor="middle" font-size="10" fill="#9d174d">verifyAndFinalize()</text>
+
+  <line x1="300" y1="400" x2="800" y2="420" stroke="#16a34a" stroke-width="2" marker-end="url(#arrowS)"/>
+  <rect x="720" y="415" width="150" height="55" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="795" y="435" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">Transaction:</text>
+  <text x="795" y="450" text-anchor="middle" font-size="10" fill="#166534">reduceStock() ·</text>
+  <text x="795" y="463" text-anchor="middle" font-size="10" fill="#166534">order=PAID · payment=SUCCESS</text>
+
+  <text x="450" y="500" text-anchor="middle" font-size="11" fill="#64748b">Idempotent: repeat webhooks/verify calls on an already-SUCCESS payment are no-ops</text>
+</svg>
