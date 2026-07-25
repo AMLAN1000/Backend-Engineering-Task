@@ -1,4 +1,3 @@
-
 import nodemailer from "nodemailer";
 
 const emailSender = async (to: string, html: string, subject: string) => {
@@ -8,13 +7,13 @@ const emailSender = async (to: string, html: string, subject: string) => {
       port: 587,
       secure: false,
       auth: {
-        user: "ashiqurtonmoy.official@gmail.com",
-        pass: "uyta yuuz acix onfm",
+        user: "[EMAIL_ADDRESS]",
+        pass: "",
       },
     });
 
     const mailOptions = {
-      from: `"From Your App" <ashiqurtonmoy.official@gmail.com>`,
+      from: `"From Your App" <[EMAIL_ADDRESS]>`,
       to,
       html,
       subject,
