@@ -5,4 +5,4 @@ dist
 .env*.local
 postman
 .postman
-.env
+config.bat
