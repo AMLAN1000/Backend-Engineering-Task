@@ -42,8 +42,6 @@ const apiLimiter = rateLimit({
 app.use(apiLimiter);
 app.use(cookieParser());
 
-// IMPORTANT: this must come BEFORE express.json(), and only for this exact path.
-// Stripe signature verification needs the raw, unparsed request body.
 app.use(
   "/api/v1/payments/webhook/stripe",
   express.raw({ type: "application/json" }),

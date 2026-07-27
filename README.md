@@ -148,4 +148,4 @@ bKash payments are processed through [UddoktaPay](https://uddoktapay.readme.io),
 - [ERD](docs/ERD.svg)
 - [Stripe Payment Flow](docs/payment-flow-stripe.svg)
 - [bKash Payment Flow](docs/payment-flow-bkash.svg)
-
+- [Postman Api Documentation](https://documenter.getpostman.com/view/40847103/2sBY4QtfHu)
